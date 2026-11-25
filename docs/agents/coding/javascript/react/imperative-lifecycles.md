@@ -37,6 +37,25 @@ its synchronous commit-phase timing before paint; identify the concrete failure
 that ordinary effect timing would permit and compare other available signals.
 An earlier cleanup alone does not establish that a layout effect is necessary.
 
+Every `useEffect` and `useLayoutEffect` call requires an individual justified
+ESLint exception where the project's effect-boundary check is installed. Apply
+this policy to production code, custom hooks, tests and fixtures. Use a
+standalone `eslint-disable-next-line` naming only the effect-boundary rule and
+put the concrete ownership, synchronization and alternatives after `--`.
+For layout effects, include the before-paint failure the timing prevents.
+Mount/dispose pairing and `useEffectEvent` do not establish ownership on their
+own and receive no automatic exemption.
+
+During migration, evaluate each existing call rather than generating reasons
+from its syntax. Move misplaced policy to its owner and keep the justified
+adapter thin. A reason such as "required effect" or "cleanup" is insufficient.
+The checker can verify the exception's scope and presence; review must verify
+its substance against the called operations and available alternatives.
+Projects adopting this policy must check exception directives independently of
+their suppressions and reject blanket disables, inline reconfiguration and
+unused or nonlocal exceptions. Preserve enforcement according to the
+[enforced-standard policy](../../../../../CODING_STANDARDS.md#preserve-enforced-standards).
+
 Review both the adapter and the operations it calls. Complete the review when
 each responsibility has an appropriate owner and the chosen mechanism is
 justified by the required signal and timing. This comparison need not become a
